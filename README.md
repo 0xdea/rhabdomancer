@@ -170,15 +170,15 @@ This project's development has been supported by the following organizations:
 ## TODO
 
 - Further enrich the known bad API function list (see <https://github.com/0xdea/semgrep-rules>).
-- Follow calls through thunks outside `.plt` segments (e.g., MSVC incremental-linking `j_` thunks).
-- Follow direct calls through the import address table (e.g., `call [__imp_X]` from `__declspec(dllimport)`
-  declarations).
 - Match more redirected names: the stat family in binaries built against glibc before 2.33 (e.g., `__xstat`), the
   64-bit `time_t` variants on 32-bit targets (e.g., `__stat64_time64`, `__ioctl_time64`), and NetBSD's renamed
   functions (e.g., `__stat50`).
+- Follow direct calls through the import address table (e.g., `call [__imp_X]` from `__declspec(dllimport)`
+  declarations).
+- Follow calls through thunks outside `.plt` segments (e.g., MSVC incremental-linking `j_` thunks).
+- Implement serialized output to facilitate automated parsing and analysis.
 - Consider skipping marking call locations in library code recognized by IDA (now only labeled `(lib)`).
 - Allow choosing which architecture to analyze in universal (fat) Mach-O binaries, since IDA picks one in batch mode
-  (e.g., IDA 9.5 picks arm64e where IDA 9.4 picked x86_64).
-- Implement serialized output to facilitate automated parsing and analysis.
+  (blocked by an IDA 9.5 bug, see <https://github.com/idalib-rs/idalib/issues/97>).
 - Implement a basic ruleset in the style of [VulFi](https://github.com/Accenture/VulFi)
   and [VulnFanatic](https://github.com/Martyx00/VulnFanatic).
