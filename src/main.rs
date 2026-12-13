@@ -14,7 +14,7 @@ const AUTHORS: &str = env!("CARGO_PKG_AUTHORS");
 
 fn main() -> ExitCode {
     eprintln!("{PROGRAM} {VERSION} - Tool to locate insecure function calls");
-    eprintln!("Copyright (c) 2024-2026 {AUTHORS}");
+    eprintln!("Copyright (c) 2024-2027 {AUTHORS}");
     eprintln!();
 
     // Force IDA to stay quiet.
